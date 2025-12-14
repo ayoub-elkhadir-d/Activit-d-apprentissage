@@ -1,0 +1,166 @@
+
+// ==============================
+// MÉTHODE : filter
+// ==============================
+// 1 MA DÉFINITION PERSONNELLE
+Filtrer les éléments qui correspondent à une condition et retourner un nouveau tableau contenant uniquement ceux-ci
+// 2. PARAMÈTRES ACCEPTÉS
+ callback function et cette function prend trois arguments
+Le premier est l'élément actuel, le deuxième est son indice (index) et le troisième est le tableau
+// 3. CE QU’ELLE RETOURNE
+Un nouveau tableau contenant les éléments qui ont satisfait la condition, c'est-à-dire ceux pour lesquels la fonction a retourné true
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez filtrer un tableau ou extraire des éléments selon des conditions spécifiques 
+
+// 5. CE QU’ELLE NE FAIT PAS
+
+Ne l'utilisez pas si vous voulez modifier les éléments au lieu de les filtrer (utilisez map à la place).
+ Évitez d'oublier de retourner une valeur boolean dans le callback (si rien n'est retourné, cela est traité comme false).
+
+// ==============================
+// MÉTHODE : map
+// ==============================
+// 1 MA DÉFINITION 
+Nous l'utilisons pour appliquer une modification à chaque élément du tableau 
+// 2. PARAMÈTRES ACCEPTÉS
+ callback function et cette function prend trois arguments
+Le premier est l'élément actuel, le deuxième est son indice (index) et le troisième est le tableau
+// 3. CE QU’ELLE RETOURNE
+Un nouveau tableau contenant les valeurs modifiées pour tous les éléments selon la fonction passée
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez appliquer une modification aux éléments d'un tableau 
+// 5. CE QU’ELLE NE FAIT PAS
+
+Ne l'utilisez pas pour le filtrage (elle retourne toujours le même nombre d'éléments).
+ N'oubliez pas de retourner une valeur dans le callback, sinon vous obtiendrez undefined dans le nouveau tableau.
+
+
+// ==============================
+// MÉTHODE : reduce
+// ==============================
+// 1 MA DÉFINITION 
+Nous l'utilisons pour accumuler les éléments du tableau ou calculer une moyenne
+// 2. PARAMÈTRES ACCEPTÉS
+ callback function et cette function prend quatre arguments
+Le premier est l'accumulateur, le deuxième est l'élément actuel, le troisième est l'indice et le quatrième est le tableau
+// 3. CE QU’ELLE RETOURNE
+Une seule valeur selon la fonction passée 
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez accumuler les éléments d'un tableau ou calculer une moyenne
+// 5. CE QU’ELLE NE FAIT PAS
+
+N'oubliez pas de retourner l'accumulateur à chaque itération, sinon il deviendra undefined.
+
+// ==============================
+// MÉTHODE : forEach
+// ==============================
+// 1 MA DÉFINITION 
+Elle parcourt tous les éléments et exécute une action sur chacun selon la fonction passée
+// 2. PARAMÈTRES ACCEPTÉS
+ callback function et cette function prend trois arguments
+Le premier est l'élément actuel, le deuxième est son indice (index) et le troisième est le tableau
+
+// 3. CE QU’ELLE RETOURNE
+Elle ne retourne rien, toujours undefined
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez afficher ou manipuler les éléments d'un tableau ou des éléments DOM ...
+// 5. CE QU’ELLE NE FAIT PAS
+Elle ne retourne ni valeur ni nouveau tableau
+- Elle ne peut pas être arrêtée avec return
+- Évitez de l'utiliser si vous avez besoin d'un résultat 
+- Elle peut être plus lente que les boucles traditionnelles dans certains cas avec de grands tableaux.
+
+
+// ==============================
+// MÉTHODE : sort
+// ==============================
+// 1 MA DÉFINITION 
+Utilisée pour trier un tableau selon le type de tri, et le tri est effectué sur le tableau original
+// 2. PARAMÈTRES ACCEPTÉS
+ Une fonction de comparaison compare(a, b)
+
+// 3. CE QU’ELLE RETOURNE
+Retourne le tableau original
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez trier des nombres, des textes ou des objets 
+// 5. CE QU’ELLE NE FAIT PAS
+- Sans fonction de comparaison, elle trie comme des strings 
+- Évitez de l'utiliser sur des tableaux très grands
+- Elle ne retourne pas un nouveau tableau
+
+// ==============================
+// MÉTHODE : every
+// ==============================
+// 1 MA DÉFINITION 
+Elle teste si tous les éléments du tableau satisfont une condition donnée
+// 2. PARAMÈTRES ACCEPTÉS
+ function callback
+
+// 3. CE QU’ELLE RETOURNE
+Retourne true si tous les éléments satisfont la condition, sinon false dès qu'un élément ne la satisfait pas
+// 4. QUAND L’UTILISER ?
+Utilisez-la quand vous voulez vérifier si tous les éléments satisfont une condition, par exemple si toutes les personnes ont plus de 18 ans ...
+// 5. CE QU’ELLE NE FAIT PAS
+Elle ne retourne ni les éléments ni les indices, seulement un boolean.
+- Elle s'arrête au premier false
+- Évitez de l'utiliser pour chercher un seul élément
+- Si le tableau est vide, elle retourne toujours true.
+
+// ==============================
+// MÉTHODE : find
+// ==============================
+// 1. MA DÉFINITION PERSONNELLE
+// Elle recherche le premier élément qui correspond à une condition donnée et le retourne directement.
+
+// 2. PARAMÈTRES ACCEPTÉS
+// callback function
+
+// 3. CE QU’ELLE RETOURNE
+// Le premier élément qui correspond à la condition, ou undefined si rien n'est trouvé
+
+// 4. QUAND L’UTILISER ?
+// Utilisez-la pour chercher une valeur dans un array ou un objet
+
+// 5. CE QU’ELLE NE FAIT PAS
+Elle ne retourne pas l'indice
+- Elle s'arrête au premier match 
+- Évitez de l'utiliser seulement pour vérifier l'existence
+- Si le tableau est vide, elle retourne undefined directement.
+
+// ==============================
+// MÉTHODE : indexOf
+// ==============================
+// 1. MA DÉFINITION PERSONNELLE
+// Elle recherche la première occurrence d'une valeur donnée avec égalité stricte et retourne son indice
+
+// 2. PARAMÈTRES ACCEPTÉS
+// La valeur à rechercher
+// 3. CE QU’ELLE RETOURNE
+// L'indice de la première occurrence de la valeur, ou -1 si elle n'existe pas.
+
+// 4. QUAND L’UTILISER ?
+// Quand vous voulez connaître la position d'une valeur 
+
+// 5. CE QU’ELLE NE FAIT PAS
+
+Elle ne fonctionne pas bien avec les objets
+
+
+// ==============================
+// MÉTHODE : findIndex
+// ==============================
+// 1. MA DÉFINITION PERSONNELLE
+// Elle recherche le premier élément qui correspond à une condition personnalisée et retourne son indice
+
+// 2. PARAMÈTRES ACCEPTÉS
+
+function callback
+
+// 3. CE QU’ELLE RETOURNE
+// L'indice du premier élément correspondant, ou -1 si rien n'est trouvé.
+
+// 4. QUAND L’UTILISER ?
+// Quand vous voulez rechercher la position d'un élément 
+
+// 5. CE QU’ELLE NE FAIT PAS
+Elle s'arrête au premier match
