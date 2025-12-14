@@ -1,0 +1,162 @@
+
+//##################### filter  #####################
+
+// SUR UN TABLEAU  
+const nombres1 = [1, 5, 8, 12, 3, 9];
+
+const grands = nombres1.filter(n => n > 6);  
+// Résultat : [8, 12, 9]
+
+// SUR UNE STRING  
+const phrase1 = "Bonjour tout le monde";  
+const motsLongs = phrase1.split(' ').filter(mot => mot.length > 4);  
+// Résultat : ["Bonjour", "monde"]
+
+// SUR UN OBJET  
+const user1 = { nom: "Alice", âge: 25, actif: true, admin: false, ville: "Paris" };  
+const propsVraies = Object.entries(user1)  
+  .filter(([clé, valeur]) => valeur === true)  
+  .reduce((acc, [clé, valeur]) => ({ ...acc, [clé]: valeur }), {});  
+// Résultat : { actif: true }
+
+//##################### map #######################
+
+// SUR UN TABLEAU  
+ 
+const carrés = nombres.map(n => n * n);  
+// Résultat : [1, 4, 9, 16]
+
+// SUR UNE STRING  
+const texte2 = "hello";  
+const majuscules = texte2.split('').map(letter => letter.toUpperCase()).join('');  
+// Résultat : "HELLO"
+
+// SUR UN OBJET  
+const scores = { math: 15, français: 12, anglais: 18 };  
+const scoresBonus = Object.fromEntries(  
+  Object.entries(scores).map(([matière, note]) => [matière, note + 2])  
+);  
+// Résultat : { math: 17, français: 14, anglais: 20 }
+
+// ######################## reduce() #####################
+
+// SUR UN TABLEAU  
+ 
+const somme = nombres.reduce((acc, n) => acc + n, 0);  
+// Résultat : 60
+
+// SUR UNE STRING  
+const phrase3 = "abcde";  
+const inversée = phrase3.split('').reduce((acc, lettre) => lettre + acc, '');  
+// Résultat : "edcba"
+
+// SUR UN OBJET  
+const ventes = { jan: 100, fév: 150, mar: 80 };  
+const total = Object.values(ventes).reduce((acc, montant) => acc + montant, 0);  
+// Résultat : 330
+
+// ####################### forEach() #####################
+
+// SUR UN TABLEAU  
+const fruits = ["pomme", "banane", "orange"];  
+fruits.forEach(fruit => console.log(`J'aime la ${fruit}`));  
+// Affiche trois lignes dans la console
+
+// SUR UNE STRING  
+const mot2 = "JavaScript";  
+mot2.split('').forEach((lettre, i) => console.log(`Lettre ${i + 1} : ${lettre}`));  
+// Affiche chaque lettre avec son position
+
+// SUR UN OBJET  
+const config2 = { thème: "dark", langue: "fr", notifications: true };  
+Object.keys(config2).forEach(clé => console.log(`${clé} : ${config2[clé]}`));  
+// Affiche chaque paire clé/valeur
+
+//##################### sort()  #####################
+
+// SUR UN TABLEAU  
+const nombres4 = [30, 5, 15, 8];  
+nombres4.sort((a, b) => a - b);  
+// Résultat : [5, 8, 15, 30] (modifie le tableau original)
+
+// SUR UNE STRING  
+const texte4 = "bonjour";  
+const trié = texte4.split('').sort().join('');  
+// Résultat : "bjnooru"
+
+// SUR UN OBJET  
+const joueur = { force: 80, agilité: 90, intelligence: 60 };  
+const statsTriées = Object.fromEntries(  
+  Object.entries(joueur).sort(([ ,a], [ ,b]) => b - a)  
+);  
+// Résultat : { agilité: 90, force: 80, intelligence: 60 } (trié par valeur décroissante)
+
+// ##################### every() #####################
+
+// SUR UN TABLEAU  
+const notes = [12, 15, 18, 11];  
+const tousAdmis = notes.every(note => note >= 10);  
+// Résultat : true
+
+// SUR UNE STRING  
+const mot4 = "aaaaa";  
+const toutesVoyellesA = mot4.split('').every(lettre => lettre === 'a');  
+// Résultat : true
+
+// SUR UN OBJET  
+const permissions = { lire: true, écrire: true, supprimer: true };  
+const toutesActivées = Object.values(permissions).every(val => val === true);  
+// Résultat : true
+
+// ##################### find() #####################
+
+// SUR UN TABLEAU  
+const utilisateurs = [{ id: 1, nom: "Alice" }, { id: 2, nom: "Bob" }];  
+const user = utilisateurs.find(u => u.id === 2);  
+// Résultat : { id: 2, nom: "Bob" }
+
+// SUR UNE STRING  
+const phrase = "trouver la lettre o";  
+const premièreO = phrase.split('').find(lettre => lettre === 'o');  
+// Résultat : "o"
+
+// SUR UN OBJET  
+const settings = { volume: 50, brightness: 80, mode: "dark" };  
+const cléVolume = Object.keys(settings).find(clé => settings[clé] === 50);  
+// Résultat : "volume"
+
+// ##################### indexOf()  #####################
+
+// SUR UN TABLEAU  
+const couleurs = ["rouge", "bleu", "vert", "bleu"];  
+const position = couleurs.indexOf("bleu");  
+// Résultat : 1 (première occurrence)
+
+// SUR UNE STRING  
+const texte = "bonjour";  
+const positionN = texte.indexOf('n');  
+// Résultat : 2
+
+// SUR UN OBJET → Pas directement possible, mais astuce avec Object.values() ou keys  
+const config = { a: 10, b: 20, c: 10 };  
+const valeurs = Object.values(config);  
+const index1 = valeurs.indexOf(20);  
+// Résultat : 1 (indice dans les valeurs)
+
+//##################### findIndex() #####################
+
+// SUR UN TABLEAU  
+const nombres = [5, 12, 8, 20];  
+const index2 = nombres.findIndex(n => n > 15);  
+// Résultat : 3
+
+// SUR UNE STRING  
+const mot = "programming";  
+const indexP = mot.split('').findIndex(lettre => lettre === 'p');  
+// Résultat : 0 (premier 'p', mais il y en a un autre plus tard)
+
+// SUR UN OBJET  
+const utilisateur = { nom: "Alice", âge: 30, ville: "Lyon" };  
+const indexÂge = Object.keys(utilisateur).findIndex(clé => utilisateur[clé] === 30);  
+// Résultat : 1 (car âge est la 2e clé)
+
